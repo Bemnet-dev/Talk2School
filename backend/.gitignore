@@ -1,0 +1,21 @@
+# Node modules
+node_modules/
+
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS system files
+.DS_Store
+Thumbs.db
+
+# Optional: Firebase emulators or admin files
+firebase-debug.log
+.firebaserc
+
+# Optional: VS Code workspace
+.vscode/
