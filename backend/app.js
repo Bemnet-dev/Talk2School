@@ -5,6 +5,7 @@ const cors = require("cors");
 require("dotenv").config();
 
 const authRoutes = require("./routes/authRoutes");
+const betterAuthRoutes = require("./routes/betterAuthRoutes").default;
 const paymentRoutes = require("./routes/paymentRoutes");
 const webhookRoutes = require("./routes/webhookRoutes");
 const schoolDataRoutes = require("./routes/schoolDataRoutes");
@@ -39,6 +40,7 @@ app.use(express.json());
 
 // Mount API routes
 app.use("/api/auth", authRoutes);
+app.use(betterAuthRoutes);
 app.use("/api/payment", paymentRoutes);
 app.use("/api", schoolDataRoutes);
 app.use("/api", classRoutes);
