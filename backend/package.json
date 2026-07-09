@@ -10,7 +10,8 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "tsx server.ts",
     "seed:db": "node scripts/seedDatabase.js",
-    "dev": "tsx watch server.ts"
+    "dev": "tsx watch server.ts",
+    "check:db": "tsx scripts/checkDatabase.ts"
   },
   "dependencies": {
     "@better-auth/infra": "^0.3.5",

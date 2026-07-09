@@ -1,10 +1,18 @@
 import { betterAuth } from 'better-auth';
 import { createAuthMiddleware } from 'better-auth/api';
+import { dash } from '@better-auth/infra';
 import dotenv from 'dotenv';
 import Database from 'better-sqlite3';
 import { Kysely, SqliteDialect } from 'kysely';
+import { createClient } from '@supabase/supabase-js';
 
 dotenv.config();
+
+// Create Supabase client
+const supabase = createClient(
+  process.env.SUPABASE_URL!,
+  process.env.SUPABASE_SERVICE_ROLE_KEY!
+);
 
 const sqlite = new Database('./better-auth.db');
 const db = new Kysely({
@@ -86,6 +94,11 @@ export const auth = betterAuth({
     autoSignIn: true,
     minPasswordLength: 8,
   },
+  plugins: [
+    dash({
+      apiKey: process.env.BETTER_AUTH_API_KEY || '',
+    }),
+  ],
 });
 
 export const authMiddleware = createAuthMiddleware(async (ctx) => {
